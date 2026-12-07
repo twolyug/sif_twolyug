@@ -3,7 +3,6 @@
   padding: 0;
   box-sizing: border-box;
 }
-
 :root {
   --brand-blue: #46b5e8;
   --brand-sky-fill: #a8e2fa;
@@ -470,7 +469,7 @@ body::before {
 }
 .booth-scroll {
   overflow: auto;
-  max-height: 100%;
+  width: 100%;
 }
 .booth-scroll img {
   display: block;
