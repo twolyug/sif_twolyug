@@ -4,11 +4,9 @@ const dom = {
   tabBtns: document.querySelectorAll(".tab-btn"),
   tabPanels: document.querySelectorAll(".tab-panel"),
   posterFrame: document.getElementById("poster-frame"),
-
   btnBook: document.getElementById("btn-book"),
   btnBooth: document.getElementById("btn-booth"),
   btnInvite: document.getElementById("btn-invite"),
-
   slidePanel: document.getElementById("slide-panel"),
   slideTitle: document.getElementById("slide-title"),
   slideClose: document.getElementById("slide-close"),
@@ -19,20 +17,18 @@ const dom = {
 dom.tabBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
     const targetTab = btn.dataset.tab;
-
     dom.tabBtns.forEach((b) => {
       const isSelected = b === btn;
       b.classList.toggle("is-active", isSelected);
       b.setAttribute("aria-pressed", String(isSelected));
     });
-
     dom.tabPanels.forEach((panel) => {
       panel.classList.toggle("is-active", panel.dataset.panel === targetTab);
     });
   });
 });
 
-/* 포스터 입체감 */
+/* 포스터 입체감 (마우스 전용, 터치 제외) */
 if (dom.posterFrame) {
   dom.posterFrame.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
@@ -41,7 +37,6 @@ if (dom.posterFrame) {
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     dom.posterFrame.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
   });
-
   dom.posterFrame.addEventListener("pointerleave", () => {
     dom.posterFrame.style.transform =
       "perspective(900px) rotateY(0deg) rotateX(0deg)";
@@ -50,13 +45,10 @@ if (dom.posterFrame) {
 
 /* 슬라이드 패널 (예매 / 부스 배치도 / 초대권) */
 dom.naverLink.href = NAVER_BOOKING_URL;
-
 let currentSlide = null;
 
 function openSlide(name, title, wide) {
-  // 같은 버튼을 다시 누르면 닫기
-  if (currentSlide === name) return closeSlide();
-
+  if (currentSlide === name) return closeSlide(); // 같은 버튼 다시 누르면 닫기
   currentSlide = name;
   dom.slideTitle.textContent = title;
   dom.slidePanel.classList.toggle("is-wide", wide);
